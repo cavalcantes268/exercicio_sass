@@ -1,0 +1,48 @@
+// Paleta de Cores (Estilo Minimalista/Apple)
+$bg-body: #f5f5f7;
+$bg-header: #1d1d1f;
+$text-dark: #1d1d1f;
+$text-muted: #86868b;
+$btn-color: #0071e3; // Azul Oficial Apple
+$text-light: #ffffff;
+
+// Tipografia e Layout
+$font-base: 'Roboto', sans-serif;
+$max-width-container: 1140px;
+$transition-default: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+
+// Mixins para Responsividade Profissional
+@mixin respond-to($breakpoint) {
+    @if $breakpoint == tablet {
+        @media screen and (max-width: 1023px) { @content; }
+    }
+    @if $breakpoint == mobile {
+        @media screen and (max-width: 767px) { @content; }
+    }
+}
+
+// Resets
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: $font-base;
+}
+
+body {
+    background-color: $bg-body;
+    color: $text-dark;
+    -webkit-font-smoothing: antialiased;
+}
+
+.container {
+    max-width: $max-width-container;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 24px;
+
+    @include respond-to(tablet) {
+        max-width: 90%;
+        padding: 0;
+    }
+}

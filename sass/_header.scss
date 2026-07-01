@@ -1,0 +1,47 @@
+@use 'config';
+
+header {
+    background-color: config.$bg-header;
+    position: sticky;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    backdrop-filter: blur(20px);
+    background-color: rgba(29, 29, 31, 0.8); // Efeito translúcido de vidro
+
+    .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 14px 0;
+    }
+
+    .logo {
+        color: config.$text-light;
+        text-decoration: none;
+        font-size: 20px;
+        font-weight: 500;
+        letter-spacing: -0.5px;
+    }
+
+    .menu {
+        display: flex;
+
+        li {
+            margin-left: 32px;
+
+            a {
+                color: config.$text-light;
+                opacity: 0.8;
+                text-decoration: none;
+                font-size: 14px;
+                transition: config.$transition-default;
+
+                &:hover, &.active {
+                    opacity: 1;
+                    color: config.$btn-color;
+                }
+            }
+        }
+    }
+}

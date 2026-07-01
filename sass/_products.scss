@@ -1,0 +1,132 @@
+@use 'config';
+
+section {
+    padding: 80px 0;
+
+    .section-intro {
+        text-align: center;
+        margin-bottom: 48px;
+
+        h2 {
+            font-size: 36px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+        }
+
+        p {
+            color: config.$text-muted;
+            font-size: 18px;
+        }
+    }
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    width: 100%;
+
+    // Adicione o "config." antes do nome do mixin
+@include config.respond-to(tablet) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+@include config.respond-to(mobile) {
+    grid-template-columns: 1fr;
+}
+}
+
+.product-item {
+    background-color: #ffffff;
+    border-radius: 18px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.02);
+    transition: config.$transition-default;
+
+    &:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+
+        .product-image img {
+            transform: scale(1.03);
+        }
+    }
+
+    .badge {
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        background-color: #bf4800;
+        color: #fff;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 20px;
+        text-transform: uppercase;
+        z-index: 2;
+    }
+
+    .product-image {
+        overflow: hidden;
+        background-color: #fbfbfd;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: config.$transition-default;
+        }
+    }
+
+    .product-info {
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+
+        h4 {
+            font-size: 20px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .description {
+            font-size: 14px;
+            color: config.$text-muted;
+            line-height: 1.5;
+            margin-bottom: 16px;
+            flex-grow: 1;
+        }
+
+        .price {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+    }
+}
+
+.product-button {
+    display: block;
+    background-color: config.$btn-color;
+    color: config.$text-light;
+    text-align: center;
+    padding: 12px 0;
+    border-radius: 22px; // Botões estilo pílula da Apple Stores
+    font-weight: 500;
+    font-size: 14px;
+    text-decoration: none;
+    transition: config.$transition-default;
+
+    &:hover {
+        background-color: darken(config.$btn-color, 8%);
+    }
+}
