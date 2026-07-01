@@ -1,0 +1,24 @@
+{
+  "name": "exercicio_sass",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cavalcantes268/exercicio_sass.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/cavalcantes268/exercicio_sass/issues"
+  },
+  "homepage": "https://github.com/cavalcantes268/exercicio_sass#readme",
+  "devDependencies": {
+    "sass": "^1.101.0"
+  }
+}
